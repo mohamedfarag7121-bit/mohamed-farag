@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة البنوك التجارية - تعلم تفاعلي</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="app">
+        <!-- ===== HEADER ===== -->
+        <header class="app-header">
+            <div class="header-content">
+                <div class="logo">
+                    <span class="logo-icon">&#x1F3E6;</span>
+                    <span class="logo-text">بنك المعرفة</span>
+                </div>
+                <div class="header-left">
+                    <span id="header-student" class="header-student" style="display:none;"></span>
+                    <span id="header-xp" class="header-xp" style="display:none;">&#x2B50; XP: 0</span>
+                    <span id="header-level" class="header-level" style="display:none;"></span>
+                    <button id="header-admin-btn" class="btn-icon" title="لوحة الإدارة">&#x2699;</button>
+                    <button id="header-menu-btn" class="btn-icon d-lg-none" title="القائمة">&#x2630;</button>
+                </div>
+            </div>
+        </header>
+
+        <!-- ===== SIDEBAR ===== -->
+        <nav id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-title">القائمة الرئيسية</span>
+                <button id="sidebar-close" class="btn-icon sidebar-close">&times;</button>
+            </div>
+            <ul class="sidebar-menu">
+                <li><a href="#" data-screen="welcome"><span>&#x1F3E0;</span> الرئيسية</a></li>
+                <li><a href="#" data-screen="lessons"><span>&#x1F4DA;</span> الدروس</a></li>
+                <li><a href="#" data-screen="test"><span>&#x270F;</span> الاختبار النهائي</a></li>
+                <li><a href="#" data-screen="leaderboard"><span>&#x1F3C6;</span> لوحة المتصدرين</a></li>
+                <li><a href="#" data-screen="certificates"><span>&#x1F3C5;</span> شهاداتي</a></li>
+                <li><a href="#" data-screen="admin"><span>&#x2699;</span> لوحة الإدارة</a></li>
+            </ul>
+            <div class="sidebar-footer">
+                <span>منصة تعليم البنوك التجارية</span>
+                <span>v1.0</span>
+            </div>
+        </nav>
+
+        <!-- ===== MAIN CONTENT ===== -->
+        <main id="main-content" class="main-content">
+
+            <!-- ===== SCREEN: WELCOME ===== -->
+            <section id="screen-welcome" class="screen active">
+                <div class="welcome-hero">
+                    <div class="hero-icon">&#x1F3E6;</div>
+                    <h1>مرحباً بك في منصة بنك المعرفة</h1>
+                    <p class="hero-subtitle">دورة تفاعلية: مدخل عام عن البنوك التجارية</p>
+                    <div class="hero-features">
+                        <span>&#x1F4DA; 7 دروس</span>
+                        <span>&#x270F; اختبارات وتدريبات</span>
+                        <span>&#x1F3C6; شهادات رقمية</span>
+                        <span>&#x2B50; نقاط خبرة ومستويات</span>
+                    </div>
+                </div>
+                <div class="card welcome-card">
+                    <div class="input-group">
+                        <label for="student-name-input">اسم الطالب</label>
+                        <input type="text" id="student-name-input" placeholder="أدخل اسمك الثلاثي" maxlength="50">
+                    </div>
+                    <button id="btn-start-learning" class="btn-primary btn-lg">ابدأ التعلّم &#x1F680;</button>
+                </div>
+                <div class="welcome-stats">
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-students">0</span>
+                        <span class="stat-label">طالب</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value">7</span>
+                        <span class="stat-label">دروس</span>
+                    </div>
+                    <div class="stat-item">
+                        <span class="stat-value" id="stat-certificates">0</span>
+                        <span class="stat-label">شهادة</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SCREEN: LESSONS ===== -->
+            <section id="screen-lessons" class="screen">
+                <div class="page-header">
+                    <h2>&#x1F4DA; قائمة الدروس</h2>
+                    <p>اختر درساً للبدء في التعلم</p>
+                </div>
+                <div id="lesson-cards" class="lesson-grid"></div>
+            </section>
+
+            <!-- ===== SCREEN: LESSON DETAIL ===== -->
+            <section id="screen-lesson" class="screen">
+                <button id="btn-back-lessons" class="btn-back">&larr; العودة للدروس</button>
+                <div id="lesson-content"></div>
+            </section>
+
+            <!-- ===== SCREEN: TRAINING ===== -->
+            <section id="screen-training" class="screen">
+                <div class="page-header">
+                    <h2>&#x270F; تدريب: <span id="training-title"></span></h2>
+                    <p>أجب عن الأسئلة التالية للتدرب على الدرس</p>
+                </div>
+                <div class="progress-bar">
+                    <div id="training-progress" class="progress" style="width:0%"></div>
+                </div>
+                <div id="training-question" class="card"></div>
+                <div class="nav-buttons">
+                    <button id="training-prev" class="btn-secondary" disabled>&larr; السابق</button>
+                    <span id="training-counter" class="counter">1 / 1</span>
+                    <button id="training-next" class="btn-primary">التالي &rarr;</button>
+                    <button id="training-submit" class="btn-success" style="display:none;">إنهاء التدريب</button>
+                </div>
+            </section>
+
+            <!-- ===== SCREEN: TEST ===== -->
+            <section id="screen-test" class="screen">
+                <div id="test-start" class="card">
+                    <div class="icon-header">&#x1F4DD;</div>
+                    <h2>الاختبار النهائي</h2>
+                    <p>يتكون الاختبار من 25 سؤالاً (اختيار من متعدد + صح/خطأ)</p>
+                    <p class="info-text">نسبة النجاح: 70%<br>الوقت المتوقع: 30 دقيقة<br>يجب اجتياز جميع الدروس أولاً</p>
+                    <button id="btn-start-test" class="btn-primary btn-lg">بدء الاختبار &#x1F680;</button>
+                </div>
+                <div id="test-quiz" style="display:none;">
+                    <div class="quiz-header">
+                        <span id="test-student-name"></span>
+                        <span id="test-timer">00:00</span>
+                        <span id="test-counter">السؤال 1 من 25</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="test-progress" class="progress" style="width:0%"></div>
+                    </div>
+                    <div id="test-question" class="card"></div>
+                    <div class="nav-buttons">
+                        <button id="test-prev" class="btn-secondary" disabled>&larr; السابق</button>
+                        <button id="test-next" class="btn-primary">التالي &rarr;</button>
+                        <button id="test-submit" class="btn-success" style="display:none;">إنهاء الاختبار</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ===== SCREEN: RESULTS ===== -->
+            <section id="screen-results" class="screen">
+                <div class="card results-card">
+                    <div class="icon-header">&#x1F3C6;</div>
+                    <h2>نتيجتك</h2>
+                    <div id="result-student" class="result-label"></div>
+                    <div class="result-circle" id="result-circle">
+                        <span id="result-percentage">0%</span>
+                    </div>
+                    <div id="result-pass-badge"></div>
+                    <div class="result-details">
+                        <p>الإجابات الصحيحة: <span id="result-correct">0</span> / <span id="result-total">25</span></p>
+                        <p>الإجابات الخاطئة: <span id="result-wrong">0</span></p>
+                        <p>الوقت المستغرق: <span id="result-time">00:00</span></p>
+                        <p>نقاط الخبرة المكتسبة: <span id="result-xp">0</span> XP</p>
+                        <p>المستوى الحالي: <span id="result-level"></span></p>
+                    </div>
+                    <div id="result-skills-review" class="skills-review"></div>
+                    <div class="result-actions">
+                        <button id="btn-result-review" class="btn-secondary">&#x1F50D; مراجعة الإجابات</button>
+                        <button id="btn-result-certificate" class="btn-certificate" style="display:none;">&#x1F3C5; عرض الشهادة</button>
+                        <button id="btn-result-retry" class="btn-primary">&#x1F504; إعادة الاختبار</button>
+                        <button id="btn-result-lessons" class="btn-secondary">&#x1F4DA; العودة للدروس</button>
+                    </div>
+                </div>
+                <div id="review-container" style="display:none;" class="card"></div>
+            </section>
+
+            <!-- ===== SCREEN: CERTIFICATE ===== -->
+            <section id="screen-certificate" class="screen">
+                <div class="certificate-wrapper" id="certificate-content">
+                    <div class="certificate">
+                        <div class="cert-header">
+                            <div class="cert-icon">&#x1F3E6;</div>
+                            <h1>شهادة تقدير</h1>
+                            <p class="cert-subtitle">إتمام دورة "مدخل عام عن البنوك التجارية"</p>
+                        </div>
+                        <div class="cert-body">
+                            <p class="cert-line">يشهد الموقع الإلكتروني للاختبارات بأن</p>
+                            <h2 id="cert-name" class="cert-name"></h2>
+                            <p class="cert-line">قد اجتاز الاختبار النهائي بنسبة</p>
+                            <div class="cert-percentage" id="cert-percentage"></div>
+                            <div class="cert-level-badge" id="cert-level-badge"></div>
+                            <div class="cert-details">
+                                <span>رقم الشهادة: <strong id="cert-number"></strong></span>
+                                <span>التاريخ: <strong id="cert-date"></strong></span>
+                            </div>
+                            <div class="cert-details">
+                                <span>الإجابات الصحيحة: <strong id="cert-correct"></strong></span>
+                                <span>الدرجة: <strong id="cert-score"></strong>%</span>
+                            </div>
+                        </div>
+                        <div class="cert-footer">
+                            <div class="cert-stamp">&#x1F3C6;</div>
+                            <div class="cert-signature">
+                                <p>د. محمد فرج</p>
+                                <p>المشرف الأكاديمي</p>
+                            </div>
+                            <div class="cert-seal">&#x2714;</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="cert-actions">
+                    <button id="btn-cert-download" class="btn-primary">&#x1F4E5; تحميل PDF</button>
+                    <button id="btn-cert-share" class="btn-secondary">&#x1F91D; مشاركة</button>
+                    <button id="btn-cert-back" class="btn-secondary">&larr; العودة للنتائج</button>
+                </div>
+            </section>
+
+            <!-- ===== SCREEN: LEADERBOARD ===== -->
+            <section id="screen-leaderboard" class="screen">
+                <div class="page-header">
+                    <h2>&#x1F3C6; لوحة المتصدرين</h2>
+                    <p>أفضل الطلاب حسب نقاط الخبرة</p>
+                </div>
+                <div id="leaderboard-content" class="card"></div>
+            </section>
+
+            <!-- ===== SCREEN: CERTIFICATES LIST ===== -->
+            <section id="screen-certificates" class="screen">
+                <div class="page-header">
+                    <h2>&#x1F3C5; شهاداتي</h2>
+                    <p>جميع الشهادات التي حصلت عليها</p>
+                </div>
+                <div id="certificates-list" class="card"></div>
+            </section>
+
+            <!-- ===== SCREEN: ADMIN ===== -->
+            <section id="screen-admin" class="screen">
+                <div class="page-header">
+                    <h2>&#x2699; لوحة الإدارة</h2>
+                    <p>مرحباً د. محمد فرج</p>
+                </div>
+                <div class="admin-tabs">
+                    <button class="admin-tab active" data-tab="students">&#x1F465; الطلاب</button>
+                    <button class="admin-tab" data-tab="results">&#x1F4CA; النتائج</button>
+                    <button class="admin-tab" data-tab="progress">&#x1F4C8; التقدم</button>
+                    <button class="admin-tab" data-tab="questions">&#x2753; الأسئلة</button>
+                    <button class="admin-tab" data-tab="settings">&#x2699; الإعدادات</button>
+                </div>
+                <div id="admin-students" class="admin-panel active"></div>
+                <div id="admin-results" class="admin-panel"></div>
+                <div id="admin-progress" class="admin-panel"></div>
+                <div id="admin-questions" class="admin-panel"></div>
+                <div id="admin-settings" class="admin-panel"></div>
+            </section>
+
+        </main>
+    </div>
+
+    <!-- ===== TOAST NOTIFICATION ===== -->
+    <div id="toast" class="toast"></div>
+
+    <!-- ===== OVERLAY ===== -->
+    <div id="overlay" class="overlay"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/dexie@3.2.4/dist/dexie.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
