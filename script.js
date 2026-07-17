@@ -833,7 +833,7 @@ dom.overlay.addEventListener('click', () => {
 // =============================================================
 // ADMIN PASSWORD
 // =============================================================
-const DEFAULT_ADMIN_PASS = '1234';
+const DEFAULT_ADMIN_PASS = 'faraj2025';
 let adminUnlocked = false;
 
 async function getAdminPassword() {
